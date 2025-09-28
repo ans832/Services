@@ -27,7 +27,7 @@ return (
                 Transform Your Business with <span className="text-primary">INVTURE</span>
               </h1>
               <p className="text-lg text-muted-foreground leading-relaxed">
-                We deliver innovative solutions that drive growth and efficiency. Our team of experts is dedicated to 
+                We deliver innovative solution that drive growth and efficiency. Our team of experts is dedicated to 
                 helping businesses thrive in the digital age with cutting-edge technology and personalized service.
               </p>
               <div className="flex flex-col sm:flex-row gap-4">
