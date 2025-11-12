@@ -25,6 +25,9 @@ const toggleMenu = () => {
    const abt = () => {
     navigate('/about');
   }
+   const carr = () => {
+    navigate('/career');
+  }
   
   
   return (
@@ -35,7 +38,7 @@ const toggleMenu = () => {
                 <div className="flex justify-between items-center h-16">
                   
                   <div className="flex-shrink-0">
-                    <a href='/'  className="text-4xl font-bold text-primary ">INVTURE</a>
+                    <a href='/'  className="text-4xl font-bold text-primary ">APNAGHAR</a>
                   </div>
     
                   <div className="hidden md:block">
@@ -46,7 +49,7 @@ const toggleMenu = () => {
                       <a onClick={serv} className="text-foreground hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">
                         Service
                       </a>
-                      <a href="#career" className="text-foreground hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">
+                      <a onClick={carr}  className="text-foreground hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">
                         Career
                       </a>
                       <a  onClick={rev} className="text-foreground hover:text-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">
@@ -84,7 +87,7 @@ const toggleMenu = () => {
                     <a onClick={serv} className="text-foreground hover:text-primary block px-3 py-2 rounded-md text-base font-medium">
                       Service
                     </a>
-                    <a href="#career" className="text-foreground hover:text-primary block px-3 py-2 rounded-md text-base font-medium">
+                    <a onClick={carr} className="text-foreground hover:text-primary block px-3 py-2 rounded-md text-base font-medium">
                       Career
                     </a>
                     <a  onClick={rev} className="text-foreground hover:text-primary block px-3 py-2 rounded-md text-base font-medium">

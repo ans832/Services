@@ -3,8 +3,15 @@
 import React from 'react';
 import Footer from './Footer';
 import Navbar from './Navbar';
-
+import { useNavigate } from 'react-router-dom';
 const Review = () => {
+  const navigate = useNavigate();
+    const serv = () => {
+    navigate('/services');
+  }
+  const call = () => {
+    navigate('/contact');
+  }
   const testimonials = [
     {
       name: 'Alice Johnson',
@@ -166,10 +173,10 @@ const Review = () => {
             Experience the INVTURE difference. Let's discuss how we can support your IT needs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/services" className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 rounded-lg font-medium text-lg transition-colors shadow-lg">
+            <a onClick={serv} className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 rounded-lg font-medium text-lg transition-colors shadow-lg">
               Explore Services
             </a>
-            <a href="/contact" className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 rounded-lg font-medium text-lg transition-colors">
+            <a onClick={call} className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-3 rounded-lg font-medium text-lg transition-colors">
               Share Your Story
             </a>
           </div>

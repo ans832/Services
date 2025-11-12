@@ -28,23 +28,57 @@ const Contact = () => {
     return newErrors;
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const newErrors = validateForm();
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
+  // const handleSubmit = (e) => {
+  //   e.preventDefault();
+  //   const newErrors = validateForm();
+  //   if (Object.keys(newErrors).length > 0) {
+  //     setErrors(newErrors);
+  //     return;
+  //   }
 
-    setIsSubmitting(true);
-    // Simulate API call (replace with real submission, e.g., fetch or EmailJS)
-    console.log('Form submitted:', formData);
-    setTimeout(() => {
-      alert('Thank you! Your message has been sent. We\'ll get back to you soon.');
-      setFormData({ name: '', address: '', phone: '', query: '' });
-      setIsSubmitting(false);
-    }, 1500);
-  };
+  //   setIsSubmitting(true);
+  //   // Simulate API call (replace with real submission, e.g., fetch or EmailJS)
+  //   console.log('Form submitted:', formData);
+  //   setTimeout(() => {
+  //     alert('Thank you! Your message has been sent. We\'ll get back to you soon.');
+  //     setFormData({ name: '', address: '', phone: '', query: '' });
+  //     setIsSubmitting(false);
+  //   }, 1500);
+  // };
+
+  const handleSubmit = async (e) => {
+  e.preventDefault();
+  const newErrors = validateForm();
+  if (Object.keys(newErrors).length > 0) {
+    setErrors(newErrors);
+    return;
+  }
+
+  setIsSubmitting(true);
+
+  try {
+    const response = await fetch("http://localhost:5000/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(formData),
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+    
+      setFormData({ name: "", address: "", phone: "", query: "" });
+    } else {
+      alert("Something went wrong: " + data.message);
+    }
+  } catch (error) {
+    console.error("Error submitting form:", error);
+    alert("Failed to send message. Try again later.");
+  }
+
+  setIsSubmitting(false);
+};
+
 
   const contactInfo = [
     {
